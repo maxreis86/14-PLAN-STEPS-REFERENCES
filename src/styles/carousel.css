@@ -1,0 +1,143 @@
+.carousel {
+  position: relative;
+  width: 100%;
+}
+
+.carousel__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-y;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  padding-block: 0.25rem 1.5rem;
+}
+
+.carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__track {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel__card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.carousel__card--peek-sm {
+  width: clamp(16rem, 72vw, 22rem);
+}
+
+.carousel__card--peek-md {
+  width: clamp(18rem, 82vw, 28rem);
+}
+
+.carousel__card--peek-lg {
+  width: clamp(20rem, 88vw, 34rem);
+}
+
+.carousel--dragging .carousel__viewport {
+  scroll-behavior: auto;
+  cursor: grabbing;
+}
+
+.carousel--dragging .carousel__card {
+  user-select: none;
+  pointer-events: none;
+}
+
+.carousel__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.carousel__progress-dot {
+  width: 28px;
+  height: 3px;
+  background: rgba(24, 20, 16, 0.18);
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  transition: background var(--dur-fast) var(--ease-editorial),
+    width var(--dur-fast) var(--ease-editorial);
+  cursor: pointer;
+}
+
+.carousel__progress-dot[aria-current='true'] {
+  background: #a7432a;
+  width: 44px;
+}
+
+.carousel__progress-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(24, 20, 16, 0.55);
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial);
+  cursor: pointer;
+}
+
+.carousel__progress-label[aria-current='true'] {
+  color: #181410;
+  border-bottom-color: #a7432a;
+}
+
+.carousel__arrows {
+  display: none;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .carousel__arrows {
+    display: inline-flex;
+  }
+}
+
+.carousel__arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 20, 16, 0.2);
+  background: #f7f3ec;
+  color: #181410;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
+}
+
+.carousel__arrow:hover:not([aria-disabled='true']) {
+  border-color: rgba(24, 20, 16, 0.5);
+}
+
+.carousel__arrow[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__viewport {
+    scroll-behavior: auto;
+  }
+}
